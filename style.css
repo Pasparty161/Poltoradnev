@@ -1,0 +1,297 @@
+css
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f7cac9 0%, #f7d4e0 50%, #dec2d0 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Декоративные цветы на фоне */
+body::before {
+    content: "🌸 🌷 🌹 🌺 🌻 🌼";
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    font-size: 40px;
+    opacity: 0.2;
+    white-space: nowrap;
+    animation: floatFlowers 20s linear infinite;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+@keyframes floatFlowers {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+/* Главный заголовок */
+h1 {
+    font-size: 3rem;
+    color: #9b4b6e;
+    text-shadow: 3px 3px 0 #fce4e8, 5px 5px 0 rgba(255,215,220,0.5);
+    margin-bottom: 40px;
+    animation: titlePulse 2s ease-in-out infinite;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Поле ввода */
+input[type="text"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(201, 120, 140, 0.3), 0 0 0 3px #fff inset;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    color: #4a3b47;
+    font-weight: 500;
+    text-align: center;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    box-shadow: 0 15px 35px rgba(180, 100, 120, 0.4), 0 0 0 4px #fba6b9 inset;
+    transform: translateY(-3px);
+    background: white;
+}
+
+input[type="text"]::placeholder {
+    color: #ba9aa8;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Выпадающий список */
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(201, 120, 140, 0.3), 0 0 0 3px #fff inset;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+    color: #4a3b47;
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239b4b6e'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 25px;
+}
+
+select:focus {
+    outline: none;
+    box-shadow: 0 15px 35px rgba(180, 100, 120, 0.4), 0 0 0 4px #fba6b9 inset;
+    transform: translateY(-3px);
+    background-color: white;
+}
+
+/* Кнопка */
+button {
+    background: linear-gradient(45deg, #e5739f, #c13b5b);
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(193, 59, 91, 0.4), 0 5px 0 #8f2b44;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: "🌷";
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    transition: left 0.3s ease;
+}
+
+button::after {
+    content: "🌹";
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    transition: right 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 35px rgba(193, 59, 91, 0.5), 0 7px 0 #8f2b44;
+    background: linear-gradient(45deg, #f06292, #d81b60);
+}
+
+button:hover::before {
+    left: 10px;
+}
+
+button:hover::after {
+    right: 10px;
+}
+
+button:active {
+    transform: translateY(5px);
+    box-shadow: 0 10px 20px rgba(193, 59, 91, 0.4), 0 2px 0 #8f2b44;
+}
+
+/* Контейнер для вывода поздравления */
+#output {
+    width: 100%;
+    max-width: 600px;
+    min-height: 150px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    border-radius: 40px;
+    padding: 30px;
+    font-size: 1.8rem;
+    text-align: center;
+    color: #9b4b6e;
+    font-weight: 600;
+    box-shadow: 0 20px 40px rgba(155, 75, 110, 0.25), 0 0 0 4px white inset;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 5;
+}
+
+#output:empty {
+    display: none;
+}
+
+#output:not(:empty) {
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    button {
+        padding: 15px 40px;
+        font-size: 1.3rem;
+    }
+    
+    #output {
+        font-size: 1.4rem;
+        padding: 25px;
+    }
+    
+    body::before {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    button {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    button::before, button::after {
+        display: none;
+    }
+}
+
+/* Дополнительные декоративные элементы */
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Добавляем искрящиеся точки на фон */
+.background-sparkles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Плавная прокрутка */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Выделение текста */
+::selection {
+    background: #e5739f;
+    color: white;
+}
+
+/* Стили для псевдо-элементов выпадающего списка */
+option {
+    background: #fff0f3;
+    color: #4a3b47;
+    padding: 10px;
+}
